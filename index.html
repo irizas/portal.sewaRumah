@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Rasmi Rumah Sewa Taman Pura Kencana</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Gaya khusus untuk cetakan resit rasmi */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #receiptModal, #receiptModal * {
+                visibility: visible;
+            }
+            #receiptModal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900 flex flex-col min-h-screen">
+
+    <!-- Bar Navigasi Utama -->
+    <header class="bg-white border-b border-slate-200/90 sticky top-0 z-40 shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Tajuk Portal -->
+                <button type="button" onclick="switchTab('home')" class="flex items-center space-x-3 text-left focus:outline-none group">
+                    <div class="w-10 h-10 bg-teal-700 group-hover:bg-teal-800 rounded-xl flex items-center justify-center text-white shadow-xs transition-colors shrink-0">
+                        <i data-lucide="home" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 block leading-tight">Taman Pura Kencana</span>
+                        <span class="text-[11px] font-medium text-teal-700 block">Portal Rasmi Rumah Sewa Siswi</span>
+                    </div>
+                </button>
+
+                <!-- Penunjuk Live Sync & Butang WhatsApp PIC -->
+                <div class="flex items-center space-x-2">
+                    <div id="liveSyncBadge" class="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-800 text-[11px] font-semibold">
+                        <span id="liveSyncDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span id="liveSyncText">Menyambung...</span>
+                    </div>
+                    <a href="https://wa.me/60123456789?text=Assalamualaikum%20PIC%20Rumah%20Sewa%20Taman%20Pura%20Kencana%2C%20saya%20ingin%20bertanya%20berkenaan%20urusan%20rumah%20sewa." target="_blank"
+                        class="inline-flex items-center space-x-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 px-3 py-2 rounded-xl transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                        <span class="hidden sm:inline">Hubungi PIC</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bar Navigasi 5 Tab (Mobile-Friendly Horizontal Scroll / Responsive) -->
+            <nav class="flex space-x-1.5 sm:space-x-2 overflow-x-auto no-scrollbar pb-2.5 pt-0.5" aria-label="Navigasi Portal">
+                <button type="button" onclick="switchTab('home')" id="nav-btn-home"
+                    class="nav-tab-btn inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-teal-700 text-white shadow-xs">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    <span>Laman Utama</span>
+                </button>
+                <button type="button" onclick="switchTab('pay')" id="nav-btn-pay"
+                    class="nav-tab-btn inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="wallet" class="w-4 h-4"></i>
+                    <span>Bayar Sewa</span>
+                </button>
+                <button type="button" onclick="switchTab('profile')" id="nav-btn-profile"
+                    class="nav-tab-btn inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="user-cog" class="w-4 h-4"></i>
+                    <span>Kemaskini Profil</span>
+                </button>
+                <button type="button" onclick="switchTab('rules')" id="nav-btn-rules"
+                    class="nav-tab-btn inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span>Peraturan Rumah</span>
+                </button>
+                <button type="button" onclick="switchTab('admin')" id="nav-btn-admin"
+                    class="nav-tab-btn inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 ml-auto">
+                    <i data-lucide="lock" id="nav-admin-icon" class="w-3.5 h-3.5"></i>
+                    <span>Panel Admin</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Kandungan Utama Aplikasi -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+
+        <!-- ============================================================== -->
+        <!-- TAB 1: LAMAN UTAMA (HOME)                                      -->
+        <!-- ============================================================== -->
+        <div id="section-home" class="page-section space-y-6 sm:space-y-8">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-900 to-emerald-900 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-md">
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-semibold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Kediaman Pelajar Siswi • Sri Gading, Batu Pahat</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        Rumah Sewa Siswi Taman Pura Kencana, Batu Pahat
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed max-w-2xl">
+                        Kediaman teres dua tingkat yang selesa, bersih, dan selamat khusus untuk mahasiswi. Urusan bayaran sewa bulanan dan kemas kini maklumat penghuni disegerakkan secara langsung dalam talian.
+                    </p>
+
+                    <!-- Kad Kadar Sewa Telus -->
+                    <div class="mt-6 inline-flex flex-col sm:flex-row sm:items-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-teal-200 font-bold block">Kadar Sewa Bulanan Telus</span>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-white">RM 350 <span class="text-sm font-medium text-teal-100">/ bulan</span></span>
+                        </div>
+                        <div class="hidden sm:block w-px h-10 bg-white/20"></div>
+                        <div class="text-xs text-emerald-200 font-medium">
+                            All-In Termasuk Bil Api, Air &amp; WiFi Unifi.<br>
+                            Tiada caj utiliti tersembunyi setiap bulan.
+                        </div>
+                    </div>
+
+                    <!-- Butang Tindakan Pantas -->
+                    <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="switchTab('pay')"
+                            class="inline-flex items-center justify-center space-x-2 px-5 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all">
+                            <i data-lucide="credit-card" class="w-4 h-4"></i>
+                            <span>Bayar Sewa Sekarang</span>
+                        </button>
+                        <button type="button" onclick="switchTab('profile')"
+                            class="inline-flex items-center justify-center space-x-2 px-5 py-3.5 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-xs sm:text-sm rounded-xl transition-all">
+                            <i data-lucide="user-check" class="w-4 h-4"></i>
+                            <span>Kemaskini Profil</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Kad Info Hartanah -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex items-start space-x-4">
+                    <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Kapasiti Kediaman</p>
+                        <p class="text-lg font-extrabold text-slate-900 mt-0.5">12 Penghuni</p>
+                        <p class="text-xs text-slate-500 mt-1">Susun atur katil single &amp; double decker yang luas dan selesa.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex items-start space-x-4">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Lokasi Strategik</p>
+                        <p class="text-lg font-extrabold text-slate-900 mt-0.5">5 Minit ke KPTM</p>
+                        <p class="text-xs text-slate-500 mt-1">Berdekatan KPTM Batu Pahat, UTHM, kedai makan &amp; dobi.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex items-start space-x-4">
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Kemasukan Baharu</p>
+                        <p class="text-lg font-extrabold text-slate-900 mt-0.5">RM 700.00</p>
+                        <p class="text-xs text-slate-500 mt-1">1 Bulan Deposit (RM 350) + Sewa Bulan Pertama (RM 350).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Senarai Kemudahan Rumah & Alamat Rasmi -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs">
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Kemudahan Lengkap Disediakan</h2>
+                            <p class="text-xs text-slate-500">Kelengkapan penuh untuk keselesaan pengajian harian penghuni</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-semibold shrink-0">Fully Furnished</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="flex items-center space-x-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="w-9 h-9 rounded-lg bg-white text-teal-700 flex items-center justify-center shadow-2xs shrink-0">
+                                <i data-lucide="wifi" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800">WiFi Berkelajuan Tinggi</p>
+                                <p class="text-[11px] text-slate-500">Liputan Unifi tanpa had di tingkat atas &amp; bawah</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="w-9 h-9 rounded-lg bg-white text-teal-700 flex items-center justify-center shadow-2xs shrink-0">
+                                <i data-lucide="washing-machine" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800">Mesin Basuh Automatik</p>
+                                <p class="text-[11px] text-slate-500">Kapasiti besar beserta ruang ampaian berbumbung</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="w-9 h-9 rounded-lg bg-white text-teal-700 flex items-center justify-center shadow-2xs shrink-0">
+                                <i data-lucide="refrigerator" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800">Peti Sejuk 2 Pintu</p>
+                                <p class="text-[11px] text-slate-500">Ruang simpanan makanan basah dan kering mencukupi</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="w-9 h-9 rounded-lg bg-white text-teal-700 flex items-center justify-center shadow-2xs shrink-0">
+                                <i data-lucide="flame" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800">Dapur Memasak &amp; Kelengkapan</p>
+                                <p class="text-[11px] text-slate-500">Dapur gas, periuk nasi, cerek elektrik &amp; meja makan</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="w-9 h-9 rounded-lg bg-white text-teal-700 flex items-center justify-center shadow-2xs shrink-0">
+                                <i data-lucide="car" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800">Parkir Berpagar</p>
+                                <p class="text-[11px] text-slate-500">Ruang parkir berbumbung untuk motosikal &amp; kereta</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="w-9 h-9 rounded-lg bg-white text-teal-700 flex items-center justify-center shadow-2xs shrink-0">
+                                <i data-lucide="shield" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800">Kawalan Keselamatan 24 Jam</p>
+                                <p class="text-[11px] text-slate-500">Kejiranan berpagar (Gated &amp; Guarded) Taman Pura Kencana</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kad Alamat & Panduan Pantas -->
+                <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold mb-3">
+                            Maklumat Hartanah
+                        </span>
+                        <h3 class="text-base font-bold text-slate-900">Alamat Rasmi Kediaman</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                            No. 14, Jalan Pura Kencana 1A/12,<br>
+                            Taman Pura Kencana,<br>
+                            83300 Sri Gading, Batu Pahat,<br>
+                            Johor Darul Ta'zim.
+                        </p>
+
+                        <div class="mt-5 pt-4 border-t border-slate-100 space-y-2.5 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Tarikh Akhir Bayaran</span>
+                                <span class="font-bold text-slate-900">Sebelum 5hb Setiap Bulan</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Akaun Rasmi</span>
+                                <span class="font-semibold text-slate-800">Maybank / Bank Islam / QR</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Penghuni Berdaftar</span>
+                                <span class="font-bold text-teal-700" id="homeTenantCountBadge">Memuatkan...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <button type="button" onclick="switchTab('rules')"
+                            class="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl flex items-center justify-center space-x-2 transition-colors">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            <span>Baca Peraturan Rumah Sewa</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 2: BAYAR SEWA (REAL-TIME FIREBASE)                         -->
+        <!-- ============================================================== -->
+        <div id="section-pay" class="page-section hidden space-y-6">
+            <!-- Header Ringkas Tab Bayar Sewa -->
+            <div class="bg-gradient-to-r from-teal-800 to-emerald-800 rounded-2xl p-5 sm:p-6 text-white shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-teal-100 text-[11px] font-semibold mb-1">
+                        Portal Pembayaran Awan Masa Nyata
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-bold">Borang Bayaran Sewa &amp; Ganti Rugi</h2>
+                    <p class="text-xs text-teal-100 mt-0.5">Rekod bayaran terus dihantar ke papan pemuka Admin secara serta-merta.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-xs rounded-xl p-3 border border-white/15 shrink-0">
+                    <label for="billingPeriod" class="block text-[11px] uppercase tracking-wider text-teal-100 font-semibold mb-1">Bulan Bayaran</label>
+                    <select id="billingPeriod" onchange="updateSummary()" class="bg-white text-slate-900 font-bold text-xs sm:text-sm rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-teal-300 w-full cursor-pointer">
+                        <option value="Disember 2026">Disember 2026</option>
+                        <option value="Januari 2027" selected>Januari 2027</option>
+                        <option value="Februari 2027">Februari 2027</option>
+                        <option value="Mac 2027">Mac 2027</option>
+                        <option value="April 2027">April 2027</option>
+                        <option value="Mei 2027">Mei 2027</option>
+                        <option value="Jun 2027">Jun 2027</option>
+                        <option value="Julai 2027">Julai 2027</option>
+                        <option value="Ogos 2027">Ogos 2027</option>
+                        <option value="September 2027">September 2027</option>
+                        <option value="Oktober 2027">Oktober 2027</option>
+                        <option value="November 2027">November 2027</option>
+                        <option value="Disember 2027">Disember 2027</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                <!-- Bahagian Kiri (7 Kolum) -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- Langkah 1: Maklumat Penyewa -->
+                    <section class="bg-white rounded-2xl shadow-2xs border border-slate-200/80 p-5 sm:p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="w-7 h-7 rounded-full bg-teal-700 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Maklumat Penyewa</h3>
+                                <p class="text-xs text-slate-500">Pilih nama daripada senarai penghuni untuk auto-isi butiran</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label for="payTenantSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Penyewa <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                        <i data-lucide="users" class="w-4 h-4"></i>
+                                    </div>
+                                    <select id="payTenantSelect" onchange="handlePayTenantSelect()"
+                                        class="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 focus:border-teal-600 outline-none appearance-none cursor-pointer">
+                                        <option value="">-- Pilih Nama Penyewa --</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                <div>
+                                    <label for="payTenantPhone" class="block text-xs font-semibold text-slate-700 mb-1">No. Telefon</label>
+                                    <input type="tel" id="payTenantPhone" oninput="updateSummary()" placeholder="011-23456789"
+                                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                                </div>
+                                <div>
+                                    <label for="payTenantRoom" class="block text-xs font-semibold text-slate-700 mb-1">Bilik / Katil</label>
+                                    <input type="text" id="payTenantRoom" oninput="updateSummary()" placeholder="Bilik Utama (A)"
+                                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                                </div>
+                                <div>
+                                    <label for="payTenantIc" class="block text-xs font-semibold text-slate-700 mb-1">No. IC</label>
+                                    <input type="text" id="payTenantIc" oninput="formatIcInput(this); updateSummary();" maxlength="14" placeholder="000000-00-0000"
+                                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-mono text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Langkah 2: Kategori Bayaran & Ganti Rugi -->
+                    <section class="bg-white rounded-2xl shadow-2xs border border-slate-200/80 p-5 sm:p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="w-7 h-7 rounded-full bg-teal-700 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Kategori &amp; Amaun Bayaran</h3>
+                                <p class="text-xs text-slate-500">Pilih kategori utama dan tambah ganti rugi jika perlu</p>
+                            </div>
+                        </div>
+
+                        <!-- 4 Kad Pilihan Kategori Bayaran -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" onclick="selectPaymentType('monthly', 350, 'Sewa Bulanan (Termasuk Api & Air)', this)"
+                                class="pay-type-card text-left p-4 rounded-xl border-2 border-teal-700 bg-teal-50/50 transition-all">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Sewa Bulanan</span>
+                                    <span class="text-sm font-extrabold text-slate-900">RM 350.00</span>
+                                </div>
+                                <p class="text-xs text-slate-600">Termasuk Bil Api, Air &amp; WiFi</p>
+                            </button>
+
+                            <button type="button" onclick="selectPaymentType('deposit', 700, 'Deposit + Sewa Pertama', this)"
+                                class="pay-type-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition-all">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Deposit + Sewa Pertama</span>
+                                    <span class="text-sm font-extrabold text-slate-900">RM 700.00</span>
+                                </div>
+                                <p class="text-xs text-slate-500">Deposit RM350 + Sewa Bulan Pertama RM350</p>
+                            </button>
+
+                            <button type="button" onclick="selectPaymentType('damage_only', 0, 'Ganti Rugi / Kerosakan Sahaja', this)"
+                                class="pay-type-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition-all">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Ganti Rugi / Kerosakan</span>
+                                    <span class="text-sm font-extrabold text-slate-900">RM 0.00+</span>
+                                </div>
+                                <p class="text-xs text-slate-500">Bayaran kerosakan sahaja (input dinamik)</p>
+                            </button>
+
+                            <button type="button" onclick="selectPaymentType('custom', 0, 'Amaun Lain / Ansuran', this)"
+                                class="pay-type-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition-all">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Amaun Lain / Ansuran</span>
+                                    <span class="text-sm font-extrabold text-slate-900">Dinamik</span>
+                                </div>
+                                <p class="text-xs text-slate-500">Bayaran ansuran / tunggakan tersuai</p>
+                            </button>
+                        </div>
+
+                        <!-- Input Amaun Lain / Ansuran -->
+                        <div id="customAmountContainer" class="hidden mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <label for="customAmountInput" class="block text-xs font-bold text-slate-700 mb-1.5">Masukkan Amaun Bayaran (RM)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-sm font-bold text-slate-500">RM</span>
+                                <input type="number" id="customAmountInput" min="1" step="0.01" placeholder="0.00" oninput="updateSummary()"
+                                    class="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Kotak Pilihan Sertakan Bayaran Ganti Rugi / Kerosakan -->
+                        <div class="mt-5 pt-4 border-t border-slate-100">
+                            <label class="flex items-start space-x-3 cursor-pointer select-none">
+                                <input type="checkbox" id="includeDamageCheckbox" onchange="toggleDamageSection()"
+                                    class="mt-0.5 w-4 h-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500 cursor-pointer">
+                                <div>
+                                    <span class="text-sm font-bold text-slate-800 block">Sertakan Bayaran Ganti Rugi / Kerosakan</span>
+                                    <span class="text-xs text-slate-500 block">Tandakan jika ingin menggabungkan bayaran kerosakan bersama sewa bulanan.</span>
+                                </div>
+                            </label>
+
+                            <div id="damageDetailsContainer" class="hidden mt-3.5 p-4 bg-amber-50/70 border border-amber-200 rounded-xl space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="damageItemSelect" class="block text-xs font-bold text-amber-900 mb-1">Jenis Kerosakan</label>
+                                        <select id="damageItemSelect" onchange="updateSummary()"
+                                            class="w-full px-3 py-2.5 bg-white border border-amber-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none">
+                                            <option value="Kunci Hilang">Kunci Hilang</option>
+                                            <option value="Cermin/Pintu Rosak">Cermin/Pintu Rosak</option>
+                                            <option value="Perabot/Katil">Perabot/Katil</option>
+                                            <option value="Paip/Elektrik">Paip/Elektrik</option>
+                                            <option value="Lain-lain">Lain-lain</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="damageAmountInput" class="block text-xs font-bold text-amber-900 mb-1">Amaun Ganti Rugi (RM) <span class="text-red-500">*</span></label>
+                                        <div class="relative">
+                                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-xs font-bold text-amber-800">RM</span>
+                                            <input type="number" id="damageAmountInput" min="1" step="0.01" placeholder="25.00" oninput="updateSummary()"
+                                                class="w-full pl-9 pr-3 py-2.5 bg-white border border-amber-300 rounded-xl text-xs sm:text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="damageDescriptionInput" class="block text-xs font-bold text-amber-900 mb-1">Keterangan Kerosakan</label>
+                                    <input type="text" id="damageDescriptionInput" oninput="updateSummary()" placeholder="Contoh: Ganti kunci pintu bilik utama yang hilang"
+                                        class="w-full px-3 py-2.5 bg-white border border-amber-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Langkah 3: Kaedah Pembayaran & Maklumat Transaksi -->
+                    <section class="bg-white rounded-2xl shadow-2xs border border-slate-200/80 p-5 sm:p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="w-7 h-7 rounded-full bg-teal-700 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Kaedah Pembayaran &amp; Bukti Transaksi</h3>
+                                <p class="text-xs text-slate-500">Pilih DuitNow QR atau Pindahan Bank dan muat naik resit</p>
+                            </div>
+                        </div>
+
+                        <!-- 2 Tab Kaedah Pembayaran -->
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <button type="button" onclick="selectPaymentMethod('duitnow')" id="tab-duitnow"
+                                class="flex items-center justify-center space-x-2 p-3.5 rounded-xl border-2 border-teal-700 bg-teal-50/50 text-teal-900 font-bold text-xs sm:text-sm transition-all">
+                                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                                <span>DuitNow QR</span>
+                            </button>
+                            <button type="button" onclick="selectPaymentMethod('bank')" id="tab-bank"
+                                class="flex items-center justify-center space-x-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 font-bold text-xs sm:text-sm transition-all">
+                                <i data-lucide="landmark" class="w-4 h-4"></i>
+                                <span>Pindahan Bank</span>
+                            </button>
+                        </div>
+
+                        <!-- Panel 1: DuitNow QR -->
+                        <div id="panel-duitnow" class="p-5 bg-slate-50 rounded-2xl border border-slate-200/80 text-center">
+                            <span class="inline-block px-3 py-1 rounded-full bg-pink-600 text-white text-[11px] font-bold tracking-wide mb-3">
+                                DuitNow QR Rasmi
+                            </span>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs inline-block mx-auto">
+                                <svg id="duitnowQrSvg" class="w-44 h-44 mx-auto text-slate-900" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="120" height="120" rx="8" fill="white"/>
+                                    <rect x="12" y="12" width="28" height="28" rx="3" stroke="currentColor" stroke-width="4"/>
+                                    <rect x="19" y="19" width="14" height="14" rx="1.5" fill="currentColor"/>
+                                    <rect x="80" y="12" width="28" height="28" rx="3" stroke="currentColor" stroke-width="4"/>
+                                    <rect x="87" y="19" width="14" height="14" rx="1.5" fill="currentColor"/>
+                                    <rect x="12" y="80" width="28" height="28" rx="3" stroke="currentColor" stroke-width="4"/>
+                                    <rect x="19" y="87" width="14" height="14" rx="1.5" fill="currentColor"/>
+                                    <rect x="48" y="14" width="6" height="6" fill="currentColor"/>
+                                    <rect x="60" y="14" width="12" height="6" fill="currentColor"/>
+                                    <rect x="48" y="26" width="12" height="6" fill="currentColor"/>
+                                    <rect x="66" y="32" width="6" height="12" fill="currentColor"/>
+                                    <rect x="14" y="48" width="12" height="6" fill="currentColor"/>
+                                    <rect x="32" y="48" width="6" height="12" fill="currentColor"/>
+                                    <rect x="46" y="46" width="28" height="28" rx="6" fill="#DB2777"/>
+                                    <text x="60" y="63" text-anchor="middle" fill="white" font-size="8" font-weight="bold" font-family="Inter, sans-serif">QR</text>
+                                    <rect x="82" y="48" width="12" height="6" fill="currentColor"/>
+                                    <rect x="100" y="48" width="6" height="18" fill="currentColor"/>
+                                    <rect x="82" y="60" width="12" height="12" fill="currentColor"/>
+                                    <rect x="14" y="66" width="12" height="6" fill="currentColor"/>
+                                    <rect x="48" y="80" width="6" height="12" fill="currentColor"/>
+                                    <rect x="60" y="80" width="14" height="6" fill="currentColor"/>
+                                    <rect x="80" y="80" width="12" height="12" fill="currentColor"/>
+                                    <rect x="98" y="80" width="8" height="6" fill="currentColor"/>
+                                    <rect x="48" y="98" width="18" height="8" fill="currentColor"/>
+                                    <rect x="72" y="96" width="6" height="10" fill="currentColor"/>
+                                    <rect x="86" y="98" width="20" height="8" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm font-bold text-slate-900 mt-3" id="displayAccountHolderQr">PENGURUSAN SEWA PURA KENCANA</p>
+                            <p class="text-xs text-slate-500 mt-1">ID DuitNow: <span class="font-mono font-semibold text-slate-700" id="displayDuitnowId">012-345 6789</span></p>
+                            <div class="mt-3 flex flex-wrap justify-center gap-2">
+                                <button type="button" onclick="downloadQrCodePng()"
+                                    class="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 transition-colors">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    <span>Muat Turun QR</span>
+                                </button>
+                                <button type="button" onclick="copyDynamicDuitNow()"
+                                    class="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 transition-colors">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Salin ID DuitNow</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: Pindahan Bank -->
+                        <div id="panel-bank" class="hidden space-y-3">
+                            <div class="p-4 bg-amber-50/60 border border-amber-200 rounded-xl flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded bg-amber-400 text-slate-900 text-[10px] font-extrabold uppercase tracking-wider mb-1">Maybank</span>
+                                    <p class="text-sm sm:text-base font-mono font-bold text-slate-900" id="displayMaybankAcc">5510 4321 8890</p>
+                                    <p class="text-xs text-slate-600">Penama: <span class="font-semibold" id="displayAccountHolderBank1">PENGURUSAN SEWA PURA KENCANA</span></p>
+                                </div>
+                                <button type="button" onclick="copyDynamicBank('maybank')"
+                                    class="inline-flex items-center space-x-1.5 px-3 py-2.5 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 shadow-2xs shrink-0">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Salin</span>
+                                </button>
+                            </div>
+
+                            <div class="p-4 bg-rose-50/50 border border-rose-200 rounded-xl flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded bg-rose-700 text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">Bank Islam</span>
+                                    <p class="text-sm sm:text-base font-mono font-bold text-slate-900" id="displayBankIslamAcc">0104 1020 5543 21</p>
+                                    <p class="text-xs text-slate-600">Penama: <span class="font-semibold" id="displayAccountHolderBank2">PENGURUSAN SEWA PURA KENCANA</span></p>
+                                </div>
+                                <button type="button" onclick="copyDynamicBank('bankislam')"
+                                    class="inline-flex items-center space-x-1.5 px-3 py-2.5 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 shadow-2xs shrink-0">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Salin</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Butiran Transaksi & Muat Naik Resit -->
+                        <div class="mt-5 pt-5 border-t border-slate-100 space-y-4">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Maklumat Transaksi Bayaran</p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="paymentDate" class="block text-xs font-semibold text-slate-700 mb-1">Tarikh Bayaran <span class="text-red-500">*</span></label>
+                                    <input type="date" id="paymentDate" onchange="updateSummary()"
+                                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                                </div>
+                                <div>
+                                    <label for="paymentTime" class="block text-xs font-semibold text-slate-700 mb-1">Masa Bayaran</label>
+                                    <input type="time" id="paymentTime" onchange="updateSummary()"
+                                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="transactionRefInput" class="block text-xs font-semibold text-slate-700 mb-1">No. Rujukan Transaksi Bank / DuitNow <span class="text-red-500">*</span></label>
+                                <input type="text" id="transactionRefInput" oninput="updateSummary()" placeholder="Contoh: Ref #8849201948"
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-mono text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Muat Naik Bukti Resit (Imej / PDF)</label>
+                                <label for="receiptUpload" class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 hover:border-teal-600 rounded-xl bg-slate-50 hover:bg-teal-50/30 cursor-pointer transition-colors">
+                                    <div class="flex items-center space-x-2 text-slate-700">
+                                        <i data-lucide="upload-cloud" class="w-5 h-5 text-teal-700"></i>
+                                        <span class="text-xs sm:text-sm font-semibold">Pilih fail resit pindahan</span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-400 mt-1">PNG, JPG atau PDF (Maks. 5MB)</span>
+                                    <input type="file" id="receiptUpload" accept="image/*,.pdf" onchange="handleReceiptUpload(event)" class="hidden">
+                                </label>
+
+                                <div id="uploadedFilePreview" class="hidden mt-2.5 p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between gap-2">
+                                    <div class="flex items-center space-x-2.5 min-w-0">
+                                        <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                                        <div class="truncate">
+                                            <p id="uploadedFileNameText" class="text-xs font-bold text-emerald-900 truncate">resit.jpg</p>
+                                            <p id="uploadedFileSizeText" class="text-[10px] text-emerald-700">Sedia dilampirkan</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="clearUploadedReceipt()" class="text-emerald-700 hover:text-rose-600 p-1">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Bahagian Kanan: Ringkasan Bayaran Langsung (5 Kolum) -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28">
+                    <section class="bg-white rounded-2xl shadow-2xs border border-slate-200/80 p-5 sm:p-6">
+                        <h3 class="text-base font-bold text-slate-900 mb-4 pb-3 border-b border-slate-100">Ringkasan Bayaran Langsung</h3>
+
+                        <div class="space-y-2.5 text-xs sm:text-sm mb-5">
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-500">Nama Penyewa</span>
+                                <span class="font-bold text-slate-900 text-right" id="summaryTenantName">Belum dipilih</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-500">No. Telefon</span>
+                                <span class="font-medium text-slate-800 text-right" id="summaryTenantPhone">-</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-500">Bilik / Katil</span>
+                                <span class="font-semibold text-slate-900 text-right" id="summaryRoom">-</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-500">No. IC</span>
+                                <span class="font-mono font-medium text-slate-800 text-right" id="summaryTenantIc">-</span>
+                            </div>
+                            <div class="border-t border-slate-100 pt-2 flex justify-between gap-2">
+                                <span class="text-slate-500">Bulan Bayaran</span>
+                                <span class="font-bold text-teal-800 text-right" id="summaryPeriod">Januari 2027</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-500">Kaedah</span>
+                                <span class="font-semibold text-slate-800 text-right" id="summaryMethod">DuitNow QR</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-500">Tarikh &amp; Masa</span>
+                                <span class="font-medium text-slate-800 text-right" id="summaryPaymentDateTime">-</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-500">No. Rujukan</span>
+                                <span class="font-mono font-semibold text-slate-800 text-right" id="summaryTxRef">-</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-xl p-4 space-y-2.5 border border-slate-200/70">
+                            <div class="flex justify-between items-start gap-2 text-xs sm:text-sm">
+                                <span class="text-slate-600" id="summaryTypeLabel">Sewa Bulanan (Termasuk Api &amp; Air)</span>
+                                <span class="font-bold text-slate-900 shrink-0" id="summarySubtotal">RM 350.00</span>
+                            </div>
+                            <div id="summaryDamageRow" class="hidden flex justify-between items-start gap-2 text-xs sm:text-sm text-amber-800">
+                                <span id="summaryDamageLabel">Ganti Rugi</span>
+                                <span class="font-bold shrink-0" id="summaryDamageAmount">RM 0.00</span>
+                            </div>
+                            <div class="pt-2.5 border-t border-slate-200 flex justify-between items-center">
+                                <span class="text-sm font-bold text-slate-900">Jumlah Bayaran</span>
+                                <span class="text-xl font-extrabold text-teal-700" id="summaryTotal">RM 350.00</span>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="submitRentalPayment()"
+                            class="w-full mt-5 py-3.5 px-5 bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-md shadow-teal-700/20 flex items-center justify-center space-x-2 transition-all">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Hantar &amp; Jana Resit Rasmi</span>
+                        </button>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 3: KEMASKINI PROFIL (REAL-TIME FIREBASE)                   -->
+        <!-- ============================================================== -->
+        <div id="section-profile" class="page-section hidden max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-2xs border border-slate-200/80 p-5 sm:p-8">
+                <div class="flex items-start sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="user-cog" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Kemaskini Profil Penghuni</h2>
+                            <p class="text-xs text-slate-500">Perubahan disegerakkan secara serta-merta ke awan dan senarai Admin.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown Pilih Penyewa Sedia Ada atau Daftar Baharu -->
+                <div class="mt-6 p-4 bg-teal-50/60 border border-teal-200/80 rounded-2xl">
+                    <label for="profileTenantSelect" class="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5">
+                        Pilih Rekod Penghuni / Daftar Baharu
+                    </label>
+                    <div class="relative">
+                        <select id="profileTenantSelect" onchange="handleProfileTenantSelect()"
+                            class="w-full pl-4 pr-10 py-3 bg-white border border-teal-300 rounded-xl text-sm font-bold text-slate-800 focus:ring-2 focus:ring-teal-600 outline-none appearance-none cursor-pointer">
+                            <option value="NEW">+ Daftar Penghuni Baharu</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-500">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Borang Kemaskini Profil -->
+                <form onsubmit="saveTenantProfile(event)" class="mt-6 space-y-5">
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">A. Maklumat Asas Penghuni</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="profNama" class="block text-xs font-semibold text-slate-700 mb-1">Nama Penuh (Seperti IC) <span class="text-red-500">*</span></label>
+                                <input type="text" id="profNama" required placeholder="Contoh: Nurul Aina Binti Zulkifli"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+
+                            <div>
+                                <label for="profTelefon" class="block text-xs font-semibold text-slate-700 mb-1">No. Telefon WhatsApp <span class="text-red-500">*</span></label>
+                                <input type="tel" id="profTelefon" required placeholder="011-23456789"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+
+                            <div>
+                                <label for="profIc" class="block text-xs font-semibold text-slate-700 mb-1">No. Kad Pengenalan <span class="text-red-500">*</span></label>
+                                <input type="text" id="profIc" required maxlength="14" oninput="formatIcInput(this)" placeholder="000000-00-0000"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+
+                            <div>
+                                <label for="profBilik" class="block text-xs font-semibold text-slate-700 mb-1">Bilik / Katil <span class="text-red-500">*</span></label>
+                                <input type="text" id="profBilik" required placeholder="Contoh: Bilik Utama (Katil A)"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+
+                            <div>
+                                <label for="profPlat" class="block text-xs font-semibold text-slate-700 mb-1">No. Plat Kenderaan <span class="text-slate-400 font-normal">(Jika ada)</span></label>
+                                <input type="text" id="profPlat" oninput="this.value = this.value.toUpperCase()" placeholder="Contoh: JSD 4512"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm uppercase font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">B. Maklumat Waris Kecemasan</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="profWarisNama" class="block text-xs font-semibold text-slate-700 mb-1">Nama Waris Kecemasan <span class="text-red-500">*</span></label>
+                                <input type="text" id="profWarisNama" required placeholder="Contoh: Zulkifli Bin Hassan"
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+
+                            <div>
+                                <label for="profWarisHubungan" class="block text-xs font-semibold text-slate-700 mb-1">Hubungan Waris <span class="text-red-500">*</span></label>
+                                <select id="profWarisHubungan" required
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                                    <option value="Bapa">Bapa</option>
+                                    <option value="Ibu">Ibu</option>
+                                    <option value="Penjaga">Penjaga</option>
+                                    <option value="Abang / Kakak">Abang / Kakak</option>
+                                    <option value="Saudara Terdekat">Saudara Terdekat</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="profWarisTelefon" class="block text-xs font-semibold text-slate-700 mb-1">No. Telefon Waris <span class="text-red-500">*</span></label>
+                                <input type="tel" id="profWarisTelefon" required placeholder="019-7123344"
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-end gap-3">
+                        <button type="submit" id="profSubmitBtn"
+                            class="w-full sm:w-auto px-6 py-3.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm rounded-xl shadow-xs flex items-center justify-center space-x-2 transition-colors">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span id="profSubmitBtnText">Simpan &amp; Kemaskini Profil</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 4: PERATURAN RUMAH (HOUSE RULES)                           -->
+        <!-- ============================================================== -->
+        <div id="section-rules" class="page-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 text-xs font-bold mb-1">
+                            Garis Panduan Kediaman
+                        </span>
+                        <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">Peraturan Rasmi Rumah Sewa Taman Pura Kencana</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Semua penghuni wajib mematuhi peraturan di bawah demi keharmonian, keselamatan, dan keselesaan bersama.</p>
+                    </div>
+                    <div class="px-4 py-3 bg-amber-50 border border-amber-200 rounded-xl shrink-0">
+                        <p class="text-xs font-bold text-amber-900">Peringatan Penting</p>
+                        <p class="text-xs text-amber-800 mt-0.5">Kegagalan mematuhi peraturan boleh menjejaskan pemulangan deposit.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Kad 1: Jadual Bayaran Sewa -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">1. Jadual Bayaran Sewa</h3>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed list-disc pl-5">
+                        <li>Bayaran sewa bulanan sebanyak <span class="font-bold text-slate-900">RM 350.00</span> hendaklah dijelaskan <span class="font-bold text-teal-800">sebelum 5hb setiap bulan</span>.</li>
+                        <li>Setiap bayaran wajib direkodkan melalui tab <span class="font-semibold text-slate-800">Bayar Sewa</span> beserta muat naik bukti resit bank atau DuitNow QR.</li>
+                        <li>Notis keluar rumah hendaklah dimaklumkan kepada pihak pengurusan sekurang-kurangnya 30 hari lebih awal sebelum tarikh tamat sewaan.</li>
+                    </ul>
+                </div>
+
+                <!-- Kad 2: Kebersihan & Jadual Giliran -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">2. Kebersihan &amp; Jadual Giliran</h3>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed list-disc pl-5">
+                        <li>Penghuni wajib mematuhi jadual giliran mingguan untuk membuang sampah, menyapu ruang tamu, dan membersihkan tandas serta dapur.</li>
+                        <li>Pinggan mangkuk dan peralatan memasak hendaklah dicuci terus selepas digunakan. Jangan tinggalkan sisa makanan di dalam singki.</li>
+                        <li>Sampah domestik hendaklah diikat kemas di dalam plastik sampah dan dibuang ke tong sampah utama di luar pagar sebelum penuh.</li>
+                    </ul>
+                </div>
+
+                <!-- Kad 3: Peraturan Tetamu & Keselamatan -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">3. Peraturan Tetamu &amp; Keselamatan</h3>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed list-disc pl-5">
+                        <li><span class="font-bold text-rose-700">Pelawat lelaki adalah dilarang sama sekali</span> memasuki kawasan dalam rumah pada bila-bila masa.</li>
+                        <li>Tetamu wanita (keluarga atau rakan) hanya dibenarkan melawat di ruang tamu sehingga jam 10.00 malam dan tidak dibenarkan bermalam tanpa kebenaran pengurusan.</li>
+                        <li>Pintu pagar utama dan pintu jeriji rumah hendaklah sentiasa dikunci setiap kali keluar atau masuk rumah.</li>
+                    </ul>
+                </div>
+
+                <!-- Kad 4: Penggunaan Elektrik & Air -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">4. Penggunaan Elektrik &amp; Air</h3>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed list-disc pl-5">
+                        <li>Walaupun bil elektrik dan air termasuk dalam sewa bulanan, penghuni wajib mengamalkan penjimatan secara berhemah.</li>
+                        <li>Suis lampu, kipas, seterika, dan soket elektrik hendaklah dimatikan setiap kali meninggalkan bilik atau keluar rumah.</li>
+                        <li>Peralatan elektrik berkuasa tinggi seperti penghawa dingin mudah alih (portable aircond) adalah tidak dibenarkan.</li>
+                    </ul>
+                </div>
+
+                <!-- Kad 5: Parkir Kenderaan -->
+                <div class="md:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0">
+                            <i data-lucide="car" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">5. Parkir Kenderaan</h3>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed list-disc pl-5">
+                        <li>Penghuni yang membawa kereta atau motosikal wajib mendaftarkan nombor plat kenderaan di dalam bahagian <span class="font-semibold text-slate-800">Kemaskini Profil</span>.</li>
+                        <li>Kenderaan hendaklah diletakkan secara teratur di kawasan parkir berpagar atau bahu jalan rumah tanpa menghalang laluan jiran tetangga.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 5: PANEL ADMIN (TERKUNCI DENGAN PIN - LALAI '1234')        -->
+        <!-- ============================================================== -->
+        <div id="section-admin" class="page-section hidden">
+            <!-- Skrin Kunci PIN Admin -->
+            <div id="adminLockScreen" class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-8 text-center my-4">
+                <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto mb-4 shadow-xs">
+                    <i data-lucide="shield-alert" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-lg font-extrabold text-slate-900">Akses Terhad Panel Admin</h2>
+                <p class="text-xs text-slate-500 mt-1">Hanya pengurus rumah dibenarkan mengakses senarai penuh penghuni, tetapan akaun bank, dan rekod kutipan awan.</p>
+
+                <form onsubmit="unlockAdminPanel(event)" class="mt-6 space-y-4">
+                    <div>
+                        <label for="adminPinInput" class="block text-xs font-bold text-slate-700 mb-1.5">Masukkan PIN Keselamatan Admin</label>
+                        <input type="password" id="adminPinInput" inputmode="numeric" placeholder="••••" required
+                            class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-center text-lg font-extrabold tracking-widest text-slate-900 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                        <p class="text-[11px] text-slate-400 mt-1.5">PIN lalai sistem: <span class="font-mono font-bold text-slate-600">1234</span></p>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm rounded-xl transition-colors">
+                        Buka Panel Admin
+                    </button>
+                </form>
+            </div>
+
+            <!-- Kandungan Panel Admin (Terbuka Selepas PIN Sah) -->
+            <div id="adminDashboardContent" class="hidden space-y-6">
+                <!-- Bar Status Admin & Statistik Masa Nyata -->
+                <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="unlock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold">Panel Pengurusan Admin (Live Cloud)</h2>
+                                <p class="text-xs text-slate-400">Semua kemas kini penghuni dan bayaran dari telefon mereka dipaparkan terus di sini.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="flex items-center space-x-1.5 bg-slate-800 px-3 py-2 rounded-xl border border-slate-700">
+                                <input type="password" id="newAdminPinInput" inputmode="numeric" maxlength="8" placeholder="PIN Baharu"
+                                    class="w-24 bg-transparent text-xs text-white placeholder-slate-400 outline-none">
+                                <button type="button" onclick="changeAdminPin()" class="text-[11px] font-bold text-teal-400 hover:text-teal-300">
+                                    Tukar PIN
+                                </button>
+                            </div>
+                            <button type="button" onclick="lockAdminPanel()"
+                                class="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl transition-colors">
+                                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                                <span>Kunci</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kad Statistik Masa Nyata -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-800">
+                        <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
+                            <span class="text-[11px] text-slate-400 block">Penghuni Aktif</span>
+                            <span class="text-lg sm:text-xl font-extrabold text-white mt-0.5 block" id="statActiveTenants">0 / 12</span>
+                        </div>
+                        <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
+                            <span class="text-[11px] text-slate-400 block">Jumlah Transaksi</span>
+                            <span class="text-lg sm:text-xl font-extrabold text-teal-300 mt-0.5 block" id="statTotalTx">0</span>
+                        </div>
+                        <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
+                            <span class="text-[11px] text-slate-400 block">Kutipan Bulan Dipilih</span>
+                            <span class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5 block" id="statMonthCollected">RM 0.00</span>
+                        </div>
+                        <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
+                            <span class="text-[11px] text-slate-400 block">Kutipan Keseluruhan</span>
+                            <span class="text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5 block" id="statAllCollected">RM 0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-Tab Admin (3 Bahagian) -->
+                <div class="flex space-x-2 overflow-x-auto no-scrollbar border-b border-slate-200 pb-3">
+                    <button type="button" onclick="switchAdminSubTab('payments')" id="admin-sub-btn-payments"
+                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-teal-700 text-white transition-colors">
+                        Rekod Transaksi Bayaran (<span id="adminTxCountBadge">0</span>)
+                    </button>
+                    <button type="button" onclick="switchAdminSubTab('tenants')" id="admin-sub-btn-tenants"
+                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-colors">
+                        Senarai Penghuni &amp; Google Sheets
+                    </button>
+                    <button type="button" onclick="switchAdminSubTab('banksettings')" id="admin-sub-btn-banksettings"
+                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-colors">
+                        Tetapan Akaun Bank &amp; QR
+                    </button>
+                </div>
+
+                <!-- Sub-Tab 1: Rekod Transaksi Bayaran -->
+                <div id="admin-sub-payments" class="space-y-5">
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center space-x-2.5">
+                            <label for="adminMonthFilter" class="text-xs font-bold text-slate-700 shrink-0">Tapis Bulan:</label>
+                            <select id="adminMonthFilter" onchange="renderAdminPaymentsTable()"
+                                class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-teal-600">
+                                <option value="ALL">Semua Bulan</option>
+                                <option value="Disember 2026">Disember 2026</option>
+                                <option value="Januari 2027">Januari 2027</option>
+                                <option value="Februari 2027">Februari 2027</option>
+                                <option value="Mac 2027">Mac 2027</option>
+                                <option value="April 2027">April 2027</option>
+                                <option value="Mei 2027">Mei 2027</option>
+                                <option value="Jun 2027">Jun 2027</option>
+                                <option value="Julai 2027">Julai 2027</option>
+                                <option value="Ogos 2027">Ogos 2027</option>
+                                <option value="September 2027">September 2027</option>
+                                <option value="Oktober 2027">Oktober 2027</option>
+                                <option value="November 2027">November 2027</option>
+                                <option value="Disember 2027">Disember 2027</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="exportPaymentsCsv()"
+                                class="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl transition-colors">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Eksport CSV</span>
+                            </button>
+                            <button type="button" onclick="openConfirmClearModal()"
+                                class="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-xl transition-colors">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                <span>Padam Semua Rekod</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        <th class="py-3 px-4">No. Resit</th>
+                                        <th class="py-3 px-4">Penyewa &amp; Bilik</th>
+                                        <th class="py-3 px-4">Bulan</th>
+                                        <th class="py-3 px-4">Butiran Bayaran</th>
+                                        <th class="py-3 px-4">Kaedah &amp; Rujukan</th>
+                                        <th class="py-3 px-4">Tarikh Bayar</th>
+                                        <th class="py-3 px-4 text-right">Jumlah</th>
+                                        <th class="py-3 px-4 text-center">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminPaymentsTableBody" class="divide-y divide-slate-100 text-xs text-slate-700">
+                                    <!-- Diisi secara masa nyata -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-Tab 2: Senarai Penghuni & Google Sheets -->
+                <div id="admin-sub-tenants" class="hidden space-y-6">
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-5">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Import Pukal Penghuni ke Awan (Google Sheets CSV / Copy-Paste)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Data yang diimport akan terus disegerakkan ke semua peranti penyewa.</p>
+                        </div>
+
+                        <!-- Kaedah 1: Pautan CSV -->
+                        <div>
+                            <label for="adminSheetUrlInput" class="block text-xs font-bold text-slate-700 mb-1.5">1. Pautan Google Sheets CSV (Publish to Web)</label>
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <input type="url" id="adminSheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
+                                    class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                                <button type="button" onclick="importFromGoogleSheetUrl()"
+                                    class="px-4 py-2.5 bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold rounded-xl shrink-0 transition-colors">
+                                    Muat Turun &amp; Sync
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Kaedah 2: Copy-Paste Private -->
+                        <div class="pt-4 border-t border-slate-100">
+                            <label for="adminPasteRowsInput" class="block text-xs font-bold text-slate-700 mb-1.5">2. Copy-Paste Terus Baris dari Google Sheet Private</label>
+                            <p class="text-[11px] text-slate-500 mb-2">
+                                Format 8 lajur: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">Nama, No Telefon, Bilik, No IC, Nama Waris, Hubungan, Tel Waris, Plat Kenderaan</code>
+                            </p>
+                            <textarea id="adminPasteRowsInput" rows="3" placeholder="Nurul Aina Binti Zulkifli	011-23456781	Bilik Utama (Katil A)	010412-01-5524	Zulkifli Bin Hassan	Bapa	019-7123344	JSD 4512"
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none"></textarea>
+                            <div class="flex flex-wrap gap-2 mt-2.5">
+                                <button type="button" onclick="importFromPastedRows()"
+                                    class="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl transition-colors">
+                                    Import Baris Tampalan
+                                </button>
+                                <button type="button" onclick="resetDefaultTenants()"
+                                    class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors">
+                                    Pulihkan 12 Sampel Penghuni
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Jadual Penuh Senarai Penghuni -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+                        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-sm sm:text-base font-bold text-slate-900">Senarai Penuh Penghuni Berdaftar</h3>
+                                <p class="text-xs text-slate-500">Dikemas kini secara masa nyata apabila penghuni mengisi tab Kemaskini Profil.</p>
+                            </div>
+                            <span id="adminTotalTenantsLabel" class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold">0 Penghuni</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        <th class="py-3 px-4">Bil</th>
+                                        <th class="py-3 px-4">Nama Penghuni</th>
+                                        <th class="py-3 px-4">Bilik / Katil</th>
+                                        <th class="py-3 px-4">No. Telefon</th>
+                                        <th class="py-3 px-4">No. IC</th>
+                                        <th class="py-3 px-4">Waris Kecemasan</th>
+                                        <th class="py-3 px-4">Plat</th>
+                                        <th class="py-3 px-4 text-center">Padam</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminTenantsTableBody" class="divide-y divide-slate-100 text-xs text-slate-700">
+                                    <!-- Diisi secara masa nyata -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-Tab 3: Tetapan Akaun Bank & QR -->
+                <div id="admin-sub-banksettings" class="hidden">
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs max-w-2xl">
+                        <h3 class="text-base font-bold text-slate-900">Tetapan Akaun Bank &amp; ID DuitNow Rasmi</h3>
+                        <p class="text-xs text-slate-500 mt-0.5 mb-5">Nombor akaun ini akan dipaparkan serta-merta kepada semua penyewa pada tab Bayar Sewa.</p>
+
+                        <form onsubmit="saveBankSettings(event)" class="space-y-4">
+                            <div>
+                                <label for="setAccountHolder" class="block text-xs font-bold text-slate-700 mb-1">Nama Penama Akaun / Penerima</label>
+                                <input type="text" id="setAccountHolder" required
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="setDuitnowId" class="block text-xs font-bold text-slate-700 mb-1">No. ID DuitNow QR</label>
+                                    <input type="text" id="setDuitnowId" required
+                                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                                </div>
+                                <div>
+                                    <label for="setMaybankAcc" class="block text-xs font-bold text-slate-700 mb-1">No. Akaun Maybank</label>
+                                    <input type="text" id="setMaybankAcc" required
+                                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="setBankIslamAcc" class="block text-xs font-bold text-slate-700 mb-1">No. Akaun Bank Islam</label>
+                                <input type="text" id="setBankIslamAcc" required
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono text-slate-800 focus:bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                            </div>
+                            <div class="pt-2">
+                                <button type="submit"
+                                    class="px-5 py-3 bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold rounded-xl shadow-2xs transition-colors">
+                                    Simpan Tetapan Akaun Bank
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Rasmi -->
+    <footer class="bg-white border-t border-slate-200/80 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p class="font-medium text-slate-700">Portal Rasmi Rumah Sewa Taman Pura Kencana, Batu Pahat</p>
+            <p>No. 14, Jalan Pura Kencana 1A/12, 83300 Sri Gading, Johor</p>
+        </div>
+    </footer>
+
+    <!-- Modal Pengesahan Padam Semua Rekod (Menggantikan confirm()) -->
+    <div id="confirmClearModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-slate-200">
+            <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Padam Semua Rekod Bayaran?</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Tindakan ini akan memadam semua rekod transaksi bayaran daripada pangkalan data awan secara kekal.</p>
+            <div class="mt-5 flex gap-2.5">
+                <button type="button" onclick="closeConfirmClearModal()" class="flex-1 py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">Batal</button>
+                <button type="button" onclick="executeClearAllPayments()" class="flex-1 py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl">Ya, Padam Semua</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pemprosesan Bayaran -->
+    <div id="processingModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-xs w-full text-center shadow-2xl">
+            <div class="w-12 h-12 border-4 border-teal-100 border-t-teal-700 rounded-full animate-spin mx-auto mb-4"></div>
+            <h3 class="text-base font-bold text-slate-900">Menyimpan ke Awan...</h3>
+            <p class="text-xs text-slate-500 mt-1">Rekod transaksi sedang disegerakkan dan resit rasmi sedang dijana.</p>
+        </div>
+    </div>
+
+    <!-- Modal Resit Rasmi Digital -->
+    <div id="receiptModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 my-auto">
+            <div class="text-center pb-4 border-b border-dashed border-slate-300">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-2.5">
+                    <i data-lucide="check-circle" class="w-7 h-7"></i>
+                </div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold uppercase tracking-wider border border-emerald-200 mb-1">
+                    Disimpan &amp; Disegerakkan ke Awan
+                </span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">RESIT RASMI BAYARAN SEWA</h3>
+                <p class="text-xs text-slate-500">Rumah Sewa Taman Pura Kencana, Batu Pahat</p>
+
+                <div class="mt-4 bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                    <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold block">Jumlah Dibayar</span>
+                    <span class="text-2xl font-extrabold text-teal-700" id="recAmount">RM 350.00</span>
+                </div>
+            </div>
+
+            <div class="py-4 space-y-2 text-xs border-b border-dashed border-slate-300">
+                <div class="flex justify-between">
+                    <span class="text-slate-500">No. Rujukan Resit</span>
+                    <span class="font-mono font-bold text-slate-900" id="recRefNo">TPK-2027-0000</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Tarikh Resit Dijana</span>
+                    <span class="font-medium text-slate-800" id="recGeneratedAt">-</span>
+                </div>
+                <div class="border-t border-slate-100 pt-2 flex justify-between">
+                    <span class="text-slate-500">Nama Penyewa</span>
+                    <span class="font-bold text-slate-900 text-right max-w-[62%]" id="recTenantName">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">No. Telefon</span>
+                    <span class="font-medium text-slate-800" id="recPhone">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Bilik / Katil</span>
+                    <span class="font-semibold text-slate-900" id="recRoom">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">No. IC</span>
+                    <span class="font-mono font-medium text-slate-800" id="recIc">-</span>
+                </div>
+                <div class="border-t border-slate-100 pt-2 flex justify-between">
+                    <span class="text-slate-500">Bulan Bayaran</span>
+                    <span class="font-bold text-teal-800" id="recPeriod">Januari 2027</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Kategori Utama</span>
+                    <span class="font-medium text-slate-800 text-right max-w-[62%]" id="recType">-</span>
+                </div>
+                <div id="recDamageRow" class="hidden flex justify-between text-amber-800">
+                    <span class="font-semibold">Ganti Rugi</span>
+                    <span class="font-bold text-right max-w-[62%]" id="recDamageDetail">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Tarikh &amp; Masa Bayar</span>
+                    <span class="font-medium text-slate-800 text-right max-w-[62%]" id="recPayDateTime">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">No. Rujukan Bank/QR</span>
+                    <span class="font-mono font-bold text-slate-900 text-right max-w-[62%]" id="recTxRef">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Kaedah &amp; Lampiran</span>
+                    <span class="font-medium text-slate-800 text-right max-w-[62%]" id="recMethod">-</span>
+                </div>
+            </div>
+
+            <div class="mt-5 space-y-2.5 no-print">
+                <button type="button" onclick="copyReceiptForWhatsApp()"
+                    class="w-full py-3 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs flex items-center justify-center space-x-2 transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Salin Butiran untuk WhatsApp</span>
+                </button>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="window.print()"
+                        class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl flex items-center justify-center space-x-1.5 transition-colors">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>Cetak / Simpan PDF</span>
+                    </button>
+                    <button type="button" onclick="closeReceiptModal()"
+                        class="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl flex items-center justify-center space-x-1.5 transition-colors">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        <span>Tutup</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi Toast -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 hidden max-w-sm sm:w-full bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-700/80 flex items-start space-x-3 transition-all">
+        <div id="toastIconContainer" class="mt-0.5 text-emerald-400 shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+            <p id="toastTitle" class="text-xs sm:text-sm font-bold text-white">Berjaya</p>
+            <p id="toastMessage" class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">Tindakan berjaya dilaksanakan.</p>
+        </div>
+        <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white p-0.5">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+    <!-- Firebase SDK & Logik Penyelarasan Masa Nyata -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Konfigurasi Firebase Persekitaran
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'taman-pura-kencana-portal';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let app = null;
+        let auth = null;
+        let db = null;
+        let currentUser = null;
+
+        // 12 Sampel Penghuni Lalai (Untuk inisialisasi awal sekiranya pangkalan data kosong)
+        const defaultTenantsList = [
+            { nama: "Nurul Aina Binti Zulkifli", telefon: "011-23456781", bilik: "Bilik Utama (Katil A)", ic: "010412-01-5524", namaWaris: "Zulkifli Bin Hassan", hubunganWaris: "Bapa", telWaris: "019-7123344", plat: "JSD 4512" },
+            { nama: "Siti Sarah Binti Ahmad", telefon: "013-78901234", bilik: "Bilik Utama (Katil B)", ic: "020819-01-6612", namaWaris: "Salmah Binti Daud", hubunganWaris: "Ibu", telWaris: "013-6658890", plat: "" },
+            { nama: "Nur Izzati Binti Mohd Nor", telefon: "017-45612390", bilik: "Bilik Utama (Katil C)", ic: "011103-04-2280", namaWaris: "Mohd Nor Bin Latif", hubunganWaris: "Bapa", telWaris: "012-4091122", plat: "JTR 9021" },
+            { nama: "Aisyah Humaira Binti Razak", telefon: "019-88765432", bilik: "Bilik Tengah 1 (Katil A)", ic: "020227-01-8846", namaWaris: "Razak Bin Osman", hubunganWaris: "Bapa", telWaris: "017-5539001", plat: "" },
+            { nama: "Farah Nabila Binti Ismail", telefon: "012-33445566", bilik: "Bilik Tengah 1 (Katil B)", ic: "010615-01-3398", namaWaris: "Ramlah Binti Ali", hubunganWaris: "Ibu", telWaris: "011-2897743", plat: "MBM 3188" },
+            { nama: "Wan Nurul Iman Binti Wan Ali", telefon: "014-99887766", bilik: "Bilik Tengah 1 (Katil C)", ic: "021009-03-4476", namaWaris: "Wan Ali Bin Wan Embong", hubunganWaris: "Bapa", telWaris: "019-9426618", plat: "" },
+            { nama: "Putri Balqis Binti Kamal", telefon: "011-55667788", bilik: "Bilik Tengah 2 (Katil A)", ic: "010921-10-4412", namaWaris: "Kamal Bin Yusof", hubunganWaris: "Bapa", telWaris: "012-7788990", plat: "VBC 1120" },
+            { nama: "Nurin Qistina Binti Roslan", telefon: "016-22334455", bilik: "Bilik Tengah 2 (Katil B)", ic: "020514-01-7734", namaWaris: "Roslan Bin Bakar", hubunganWaris: "Bapa", telWaris: "019-3322110", plat: "" },
+            { nama: "Amira Sofea Binti Azman", telefon: "018-77665544", bilik: "Bilik Bawah 1 (Katil A)", ic: "011230-08-5590", namaWaris: "Noraini Binti Musa", hubunganWaris: "Ibu", telWaris: "013-4455667", plat: "JUV 7834" },
+            { nama: "Dayana Batrisyia Binti Hamzah", telefon: "013-90908080", bilik: "Bilik Bawah 1 (Katil B)", ic: "020704-01-3318", namaWaris: "Hamzah Bin Karim", hubunganWaris: "Bapa", telWaris: "017-6123498", plat: "" },
+            { nama: "Hana Mardhiah Binti Sulaiman", telefon: "011-88990011", bilik: "Bilik Bawah 2 (Katil A)", ic: "010318-05-6642", namaWaris: "Sulaiman Bin Omar", hubunganWaris: "Bapa", telWaris: "012-9988112", plat: "JQS 2099" },
+            { nama: "Syafiqah Najwa Binti Harun", telefon: "019-44332211", bilik: "Bilik Bawah 2 (Katil B)", ic: "021125-01-9920", namaWaris: "Hasnah Binti Jamil", hubunganWaris: "Ibu", telWaris: "016-5544332", plat: "" }
+        ];
+
+        // Keadaan Global Aplikasi
+        const state = {
+            currentTab: 'home',
+            tenants: [],
+            payments: [],
+            settings: {
+                adminPin: '1234',
+                accountHolder: 'PENGURUSAN SEWA PURA KENCANA',
+                duitnowId: '012-345 6789',
+                maybankAcc: '5510 4321 8890',
+                bankIslamAcc: '0104 1020 5543 21',
+                sheetUrl: ''
+            },
+            isAdminUnlocked: false,
+            paymentCategory: 'monthly',
+            paymentCategoryLabel: 'Sewa Bulanan (Termasuk Api & Air)',
+            baseAmount: 350,
+            includeDamage: false,
+            damageAmount: 0,
+            damageDetailText: '',
+            paymentMethod: 'duitnow',
+            uploadedFileName: '',
+            latestReceipt: null
+        };
+
+        let toastTimeout = null;
+
+        // ==========================================
+        // UTILITI ASAS & UI
+        // ==========================================
+
+        function setLiveSyncStatus(status, text) {
+            const badge = document.getElementById('liveSyncBadge');
+            const dot = document.getElementById('liveSyncDot');
+            const label = document.getElementById('liveSyncText');
+            if (!badge || !dot || !label) return;
+
+            label.textContent = text;
+            if (status === 'connected') {
+                badge.className = 'inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] font-semibold';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+            } else if (status === 'error') {
+                badge.className = 'inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-800 text-[11px] font-semibold';
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+            } else {
+                badge.className = 'inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-800 text-[11px] font-semibold';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+            }
+        }
+
+        function formatRM(num) {
+            const val = isNaN(num) ? 0 : Number(num);
+            return 'RM ' + val.toFixed(2);
+        }
+
+        window.formatIcInput = function(input) {
+            let digits = input.value.replace(/\D/g, '').slice(0, 12);
+            if (digits.length > 6) {
+                input.value = digits.slice(0, 6) + '-' + digits.slice(6, 8) + (digits.length > 8 ? '-' + digits.slice(8, 12) : '');
+            } else {
+                input.value = digits;
+            }
+        };
+
+        function showToast(title, message, isError = false) {
+            const toast = document.getElementById('toastNotification');
+            const titleEl = document.getElementById('toastTitle');
+            const msgEl = document.getElementById('toastMessage');
+            const iconBox = document.getElementById('toastIconContainer');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            if (isError) {
+                iconBox.className = 'mt-0.5 text-rose-400 shrink-0';
+                iconBox.innerHTML = '<i data-lucide="alert-circle" class="w-5 h-5"></i>';
+            } else {
+                iconBox.className = 'mt-0.5 text-emerald-400 shrink-0';
+                iconBox.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5"></i>';
+            }
+
+            if (window.lucide) lucide.createIcons();
+            toast.classList.remove('hidden');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('hidden'), 4500);
+        }
+
+        window.hideToast = function() {
+            document.getElementById('toastNotification').classList.add('hidden');
+        };
+
+        function copyTextToClipboard(text, title, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(title || 'Disalin!', msg || 'Teks berjaya disalin.');
+            } catch (e) {
+                showToast('Gagal Menyalin', 'Sila salin secara manual.', true);
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ==========================================
+        // SAMBUNGAN FIREBASE & REAL-TIME LISTENERS
+        // ==========================================
+
+        function getPublicCollection(colName) {
+            return collection(db, 'artifacts', appId, 'public', 'data', colName);
+        }
+
+        function getPublicDoc(colName, docId) {
+            return doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+        }
+
+        async function initFirebaseRealtime() {
+            if (!firebaseConfig) {
+                setLiveSyncStatus('error', 'Konfigurasi Tiada');
+                return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (!user) return;
+                    currentUser = user;
+                    setLiveSyncStatus('connected', 'Live Sync');
+                    await ensureInitialSeedData();
+                    attachRealtimeListeners();
+                });
+            } catch (error) {
+                console.error("Firebase init error:", error);
+                setLiveSyncStatus('error', 'Ralat Sambungan');
+            }
+        }
+
+        async function ensureInitialSeedData() {
+            if (!currentUser) return;
+            try {
+                // 1. Semak dokumen tetapan portal
+                const settingsRef = getPublicDoc('portal_settings', 'main');
+                const settingsSnap = await getDoc(settingsRef);
+                if (!settingsSnap.exists()) {
+                    await setDoc(settingsRef, state.settings);
+                }
+
+                // 2. Semak jika koleksi penghuni kosong; jika ya, masukkan 12 sampel awal
+                const tenantsCol = getPublicCollection('tenants');
+                const tenantsSnap = await getDocs(tenantsCol);
+                if (tenantsSnap.empty) {
+                    for (let i = 0; i < defaultTenantsList.length; i++) {
+                        await addDoc(tenantsCol, {
+                            ...defaultTenantsList[i],
+                            orderIndex: i + 1,
+                            updatedAt: Date.now()
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error("Seed error:", err);
+            }
+        }
+
+        function attachRealtimeListeners() {
+            if (!currentUser) return;
+
+            // 1. Listener Masa Nyata: Tetapan Portal (PIN & Akaun Bank)
+            onSnapshot(getPublicDoc('portal_settings', 'main'), (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    state.settings = { ...state.settings, ...data };
+                    applyBankSettingsToUI();
+                }
+            }, (error) => {
+                console.error("Settings snapshot error:", error);
+            });
+
+            // 2. Listener Masa Nyata: Senarai Penghuni
+            onSnapshot(getPublicCollection('tenants'), (snapshot) => {
+                const list = [];
+                snapshot.forEach((d) => {
+                    list.push({ id: d.id, ...d.data() });
+                });
+                // Susun mengikut orderIndex atau nama
+                list.sort((a, b) => {
+                    if (a.orderIndex !== undefined && b.orderIndex !== undefined) {
+                        return a.orderIndex - b.orderIndex;
+                    }
+                    return (a.nama || '').localeCompare(b.nama || '');
+                });
+                state.tenants = list;
+                syncAllTenantDropdownsAndTables();
+            }, (error) => {
+                console.error("Tenants snapshot error:", error);
+            });
+
+            // 3. Listener Masa Nyata: Rekod Transaksi Bayaran
+            onSnapshot(getPublicCollection('payments'), (snapshot) => {
+                const list = [];
+                snapshot.forEach((d) => {
+                    list.push({ id: d.id, ...d.data() });
+                });
+                // Susun transaksi terkini di atas
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                state.payments = list;
+                renderAdminPaymentsTable();
+            }, (error) => {
+                console.error("Payments snapshot error:", error);
+            });
+        }
+
+        function applyBankSettingsToUI() {
+            const s = state.settings;
+            document.getElementById('displayAccountHolderQr').textContent = s.accountHolder;
+            document.getElementById('displayAccountHolderBank1').textContent = s.accountHolder;
+            document.getElementById('displayAccountHolderBank2').textContent = s.accountHolder;
+            document.getElementById('displayDuitnowId').textContent = s.duitnowId;
+            document.getElementById('displayMaybankAcc').textContent = s.maybankAcc;
+            document.getElementById('displayBankIslamAcc').textContent = s.bankIslamAcc;
+
+            // Isi borang tetapan Admin
+            document.getElementById('setAccountHolder').value = s.accountHolder || '';
+            document.getElementById('setDuitnowId').value = s.duitnowId || '';
+            document.getElementById('setMaybankAcc').value = s.maybankAcc || '';
+            document.getElementById('setBankIslamAcc').value = s.bankIslamAcc || '';
+            if (s.sheetUrl) {
+                document.getElementById('adminSheetUrlInput').value = s.sheetUrl;
+            }
+        }
+
+        // ==========================================
+        // NAVIGASI 5 BAHAGIAN (TAB)
+        // ==========================================
+
+        window.switchTab = function(tabKey) {
+            state.currentTab = tabKey;
+
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const activeSec = document.getElementById(`section-${tabKey}`);
+            if (activeSec) activeSec.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-teal-700', 'text-white', 'shadow-xs');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            const activeBtn = document.getElementById(`nav-btn-${tabKey}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                activeBtn.classList.add('bg-teal-700', 'text-white', 'shadow-xs');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // ==========================================
+        // SINKRONISASI DATA PENYEWA KE UI
+        // ==========================================
+
+        function syncAllTenantDropdownsAndTables() {
+            const countBadge = document.getElementById('homeTenantCountBadge');
+            if (countBadge) countBadge.textContent = `${state.tenants.length} Penghuni Aktif`;
+
+            const statActive = document.getElementById('statActiveTenants');
+            if (statActive) statActive.textContent = `${state.tenants.length} / 12`;
+
+            // Dropdown Bayar Sewa
+            const paySelect = document.getElementById('payTenantSelect');
+            const prevPayId = paySelect.value;
+            paySelect.innerHTML = '<option value="">-- Pilih Nama Penyewa --</option>';
+            state.tenants.forEach((t) => {
+                const opt = document.createElement('option');
+                opt.value = t.id;
+                opt.textContent = `${t.nama} — ${t.bilik}`;
+                paySelect.appendChild(opt);
+            });
+            if (prevPayId && state.tenants.some(t => t.id === prevPayId)) {
+                paySelect.value = prevPayId;
+                window.handlePayTenantSelect();
+            }
+
+            // Dropdown Kemaskini Profil
+            const profSelect = document.getElementById('profileTenantSelect');
+            const prevProfId = profSelect.value;
+            profSelect.innerHTML = '<option value="NEW">+ Daftar Penghuni Baharu</option>';
+            state.tenants.forEach((t) => {
+                const opt = document.createElement('option');
+                opt.value = t.id;
+                opt.textContent = `${t.nama} (${t.bilik})`;
+                profSelect.appendChild(opt);
+            });
+            if (prevProfId !== 'NEW' && state.tenants.some(t => t.id === prevProfId)) {
+                profSelect.value = prevProfId;
+            }
+
+            // Jadual Admin
+            renderAdminTenantsTable();
+        }
+
+        // ==========================================
+        // LOGIK TAB 2: BAYAR SEWA
+        // ==========================================
+
+        window.handlePayTenantSelect = function() {
+            const tenantId = document.getElementById('payTenantSelect').value;
+            const phoneEl = document.getElementById('payTenantPhone');
+            const roomEl = document.getElementById('payTenantRoom');
+            const icEl = document.getElementById('payTenantIc');
+
+            if (!tenantId) {
+                phoneEl.value = '';
+                roomEl.value = '';
+                icEl.value = '';
+            } else {
+                const tenant = state.tenants.find(t => t.id === tenantId);
+                if (tenant) {
+                    phoneEl.value = tenant.telefon || '';
+                    roomEl.value = tenant.bilik || '';
+                    icEl.value = tenant.ic || '';
+                }
+            }
+            window.updateSummary();
+        };
+
+        window.selectPaymentType = function(key, amount, label, btnEl) {
+            state.paymentCategory = key;
+            state.paymentCategoryLabel = label;
+            state.baseAmount = amount;
+
+            document.querySelectorAll('.pay-type-card').forEach(c => {
+                c.classList.remove('border-teal-700', 'bg-teal-50/50');
+                c.classList.add('border-slate-200', 'bg-white');
+            });
+            btnEl.classList.remove('border-slate-200', 'bg-white');
+            btnEl.classList.add('border-teal-700', 'bg-teal-50/50');
+
+            const customBox = document.getElementById('customAmountContainer');
+            if (key === 'custom') {
+                customBox.classList.remove('hidden');
+                document.getElementById('customAmountInput').focus();
+            } else {
+                customBox.classList.add('hidden');
+            }
+
+            const dmgChk = document.getElementById('includeDamageCheckbox');
+            if (key === 'damage_only' && !dmgChk.checked) {
+                dmgChk.checked = true;
+                window.toggleDamageSection();
+            }
+
+            window.updateSummary();
+        };
+
+        window.toggleDamageSection = function() {
+            const chk = document.getElementById('includeDamageCheckbox');
+            const box = document.getElementById('damageDetailsContainer');
+            state.includeDamage = chk.checked;
+            if (state.includeDamage) {
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+            window.updateSummary();
+        };
+
+        window.selectPaymentMethod = function(method) {
+            state.paymentMethod = method;
+            const tabQr = document.getElementById('tab-duitnow');
+            const tabBank = document.getElementById('tab-bank');
+            const panelQr = document.getElementById('panel-duitnow');
+            const panelBank = document.getElementById('panel-bank');
+
+            if (method === 'duitnow') {
+                tabQr.className = 'flex items-center justify-center space-x-2 p-3.5 rounded-xl border-2 border-teal-700 bg-teal-50/50 text-teal-900 font-bold text-xs sm:text-sm transition-all';
+                tabBank.className = 'flex items-center justify-center space-x-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 font-bold text-xs sm:text-sm transition-all';
+                panelQr.classList.remove('hidden');
+                panelBank.classList.add('hidden');
+            } else {
+                tabBank.className = 'flex items-center justify-center space-x-2 p-3.5 rounded-xl border-2 border-teal-700 bg-teal-50/50 text-teal-900 font-bold text-xs sm:text-sm transition-all';
+                tabQr.className = 'flex items-center justify-center space-x-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 font-bold text-xs sm:text-sm transition-all';
+                panelBank.classList.remove('hidden');
+                panelQr.classList.add('hidden');
+            }
+            window.updateSummary();
+        };
+
+        window.copyDynamicDuitNow = function() {
+            const cleanId = state.settings.duitnowId.replace(/\s+/g, '');
+            copyTextToClipboard(cleanId, 'ID DuitNow Disalin!', `No. ID DuitNow ${state.settings.duitnowId} disalin ke papan keratan.`);
+        };
+
+        window.copyDynamicBank = function(bankType) {
+            if (bankType === 'maybank') {
+                const clean = state.settings.maybankAcc.replace(/\s+/g, '');
+                copyTextToClipboard(clean, 'No. Akaun Maybank Disalin!', `${state.settings.maybankAcc} telah disalin.`);
+            } else {
+                const clean = state.settings.bankIslamAcc.replace(/\s+/g, '');
+                copyTextToClipboard(clean, 'No. Akaun Bank Islam Disalin!', `${state.settings.bankIslamAcc} telah disalin.`);
+            }
+        };
+
+        window.downloadQrCodePng = function() {
+            const svg = document.getElementById('duitnowQrSvg');
+            const serializer = new XMLSerializer();
+            const svgStr = serializer.serializeToString(svg);
+            const canvas = document.createElement('canvas');
+            canvas.width = 480;
+            canvas.height = 480;
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+
+            img.onload = function () {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 40, 40, 400, 400);
+                URL.revokeObjectURL(url);
+                const a = document.createElement('a');
+                a.download = 'DuitNow-QR-TamanPuraKencana.png';
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+                showToast('QR Dimuat Turun', 'Imej kod DuitNow QR berjaya disimpan.');
+            };
+            img.src = url;
+        };
+
+        window.handleReceiptUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Fail Terlalu Besar', 'Had saiz maksimum resit ialah 5MB.', true);
+                event.target.value = '';
+                return;
+            }
+            state.uploadedFileName = file.name;
+            const kb = Math.max(1, Math.round(file.size / 1024));
+            document.getElementById('uploadedFileNameText').textContent = file.name;
+            document.getElementById('uploadedFileSizeText').textContent = `${kb} KB • Sedia dilampirkan`;
+            document.getElementById('uploadedFilePreview').classList.remove('hidden');
+        };
+
+        window.clearUploadedReceipt = function() {
+            state.uploadedFileName = '';
+            document.getElementById('receiptUpload').value = '';
+            document.getElementById('uploadedFilePreview').classList.add('hidden');
+        };
+
+        function formatDisplayDateTime(dStr, tStr) {
+            if (!dStr && !tStr) return '-';
+            let dateOut = dStr;
+            if (dStr) {
+                const p = dStr.split('-');
+                if (p.length === 3) {
+                    const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+                    dateOut = dt.toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' });
+                }
+            }
+            return tStr ? `${dateOut}, ${tStr}` : dateOut;
+        }
+
+        window.updateSummary = function() {
+            const selId = document.getElementById('payTenantSelect').value;
+            const tenantObj = state.tenants.find(t => t.id === selId);
+            const tenantName = tenantObj ? tenantObj.nama : 'Belum dipilih';
+            const phone = document.getElementById('payTenantPhone').value.trim() || '-';
+            const room = document.getElementById('payTenantRoom').value.trim() || '-';
+            const ic = document.getElementById('payTenantIc').value.trim() || '-';
+            const period = document.getElementById('billingPeriod').value;
+            const payDate = document.getElementById('paymentDate').value;
+            const payTime = document.getElementById('paymentTime').value;
+            const txRef = document.getElementById('transactionRefInput').value.trim() || '-';
+
+            if (state.paymentCategory === 'custom') {
+                const cVal = parseFloat(document.getElementById('customAmountInput').value);
+                state.baseAmount = isNaN(cVal) || cVal < 0 ? 0 : cVal;
+            } else if (state.paymentCategory === 'damage_only') {
+                state.baseAmount = 0;
+            }
+
+            if (state.includeDamage) {
+                const dVal = parseFloat(document.getElementById('damageAmountInput').value);
+                state.damageAmount = isNaN(dVal) || dVal < 0 ? 0 : dVal;
+                const dType = document.getElementById('damageItemSelect').value;
+                const dDesc = document.getElementById('damageDescriptionInput').value.trim();
+                state.damageDetailText = dDesc ? `${dType} (${dDesc})` : dType;
+            } else {
+                state.damageAmount = 0;
+                state.damageDetailText = '';
+            }
+
+            const total = state.baseAmount + state.damageAmount;
+
+            document.getElementById('summaryTenantName').textContent = tenantName;
+            document.getElementById('summaryTenantPhone').textContent = phone;
+            document.getElementById('summaryRoom').textContent = room;
+            document.getElementById('summaryTenantIc').textContent = ic;
+            document.getElementById('summaryPeriod').textContent = period;
+            document.getElementById('summaryMethod').textContent = state.paymentMethod === 'duitnow' ? 'DuitNow QR' : 'Pindahan Bank';
+            document.getElementById('summaryPaymentDateTime').textContent = formatDisplayDateTime(payDate, payTime);
+            document.getElementById('summaryTxRef').textContent = txRef;
+
+            document.getElementById('summaryTypeLabel').textContent = state.paymentCategoryLabel;
+            document.getElementById('summarySubtotal').textContent = formatRM(state.baseAmount);
+
+            const dmgRow = document.getElementById('summaryDamageRow');
+            if (state.includeDamage) {
+                dmgRow.classList.remove('hidden');
+                document.getElementById('summaryDamageLabel').textContent = `Ganti Rugi: ${document.getElementById('damageItemSelect').value}`;
+                document.getElementById('summaryDamageAmount').textContent = formatRM(state.damageAmount);
+            } else {
+                dmgRow.classList.add('hidden');
+            }
+
+            document.getElementById('summaryTotal').textContent = formatRM(total);
+        };
+
+        window.submitRentalPayment = async function() {
+            if (!currentUser) {
+                showToast('Sambungan Awan Belum Sedia', 'Sila tunggu sebentar sehingga penunjuk Live Sync berwarna hijau.', true);
+                return;
+            }
+
+            const selId = document.getElementById('payTenantSelect').value;
+            const tenantObj = state.tenants.find(t => t.id === selId);
+            if (!tenantObj) {
+                showToast('Pilih Nama Penyewa', 'Sila pilih nama penyewa daripada senarai terlebih dahulu.', true);
+                return;
+            }
+
+            const tenantName = tenantObj.nama;
+            const phone = document.getElementById('payTenantPhone').value.trim();
+            const room = document.getElementById('payTenantRoom').value.trim();
+            const ic = document.getElementById('payTenantIc').value.trim();
+            const period = document.getElementById('billingPeriod').value;
+            const payDate = document.getElementById('paymentDate').value;
+            const payTime = document.getElementById('paymentTime').value;
+            const txRef = document.getElementById('transactionRefInput').value.trim();
+
+            if (!phone || !room) {
+                showToast('Maklumat Tidak Lengkap', 'Sila pastikan No. Telefon dan Bilik diisi.', true);
+                return;
+            }
+
+            if (state.includeDamage && state.damageAmount <= 0) {
+                showToast('Amaun Ganti Rugi Kosong', 'Sila masukkan amaun ganti rugi yang sah.', true);
+                return;
+            }
+
+            const totalPayable = state.baseAmount + state.damageAmount;
+            if (totalPayable <= 0) {
+                showToast('Amaun Tidak Sah', 'Jumlah bayaran mestilah sekurang-kurangnya RM 1.00.', true);
+                return;
+            }
+
+            if (!payDate || !txRef) {
+                showToast('Butiran Transaksi Kosong', 'Sila masukkan Tarikh Bayaran dan No. Rujukan Transaksi Bank/DuitNow.', true);
+                return;
+            }
+
+            const methodLabel = (state.paymentMethod === 'duitnow' ? 'DuitNow QR' : 'Pindahan Bank') +
+                (state.uploadedFileName ? ` • Resit: ${state.uploadedFileName}` : '');
+
+            document.getElementById('processingModal').classList.remove('hidden');
+
+            try {
+                const now = new Date();
+                const refNo = `TPK-${now.getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+                const generatedAt = now.toLocaleDateString('ms-MY', {
+                    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+
+                const record = {
+                    refNo,
+                    generatedAt,
+                    tenantId: tenantObj.id,
+                    tenantName,
+                    phone,
+                    room,
+                    ic,
+                    period,
+                    categoryLabel: state.paymentCategoryLabel,
+                    baseAmount: state.baseAmount,
+                    includeDamage: state.includeDamage,
+                    damageAmount: state.damageAmount,
+                    damageDetail: state.damageDetailText,
+                    totalAmount: totalPayable,
+                    payDateTime: formatDisplayDateTime(payDate, payTime),
+                    txRef,
+                    method: methodLabel,
+                    createdAt: Date.now()
+                };
+
+                await addDoc(getPublicCollection('payments'), record);
+
+                document.getElementById('processingModal').classList.add('hidden');
+                openReceiptModal(record);
+                showToast('Bayaran Direkodkan', 'Rekod bayaran telah disimpan ke awan dan boleh dilihat oleh Admin.');
+            } catch (err) {
+                document.getElementById('processingModal').classList.add('hidden');
+                showToast('Ralat Penyimpanan', 'Gagal menyimpan rekod bayaran. Sila cuba lagi.', true);
+            }
+        };
+
+        function openReceiptModal(rec) {
+            state.latestReceipt = rec;
+
+            document.getElementById('recAmount').textContent = formatRM(rec.totalAmount);
+            document.getElementById('recRefNo').textContent = rec.refNo;
+            document.getElementById('recGeneratedAt').textContent = rec.generatedAt;
+            document.getElementById('recTenantName').textContent = rec.tenantName;
+            document.getElementById('recPhone').textContent = rec.phone;
+            document.getElementById('recRoom').textContent = rec.room;
+            document.getElementById('recIc').textContent = rec.ic || '-';
+            document.getElementById('recPeriod').textContent = rec.period;
+            document.getElementById('recType').textContent = `${rec.categoryLabel} (${formatRM(rec.baseAmount)})`;
+
+            const dmgRow = document.getElementById('recDamageRow');
+            if (rec.includeDamage) {
+                dmgRow.classList.remove('hidden');
+                document.getElementById('recDamageDetail').textContent = `${rec.damageDetail} (${formatRM(rec.damageAmount)})`;
+            } else {
+                dmgRow.classList.add('hidden');
+            }
+
+            document.getElementById('recPayDateTime').textContent = rec.payDateTime;
+            document.getElementById('recTxRef').textContent = rec.txRef;
+            document.getElementById('recMethod').textContent = rec.method;
+
+            document.getElementById('receiptModal').classList.remove('hidden');
+        }
+
+        window.closeReceiptModal = function() {
+            document.getElementById('receiptModal').classList.add('hidden');
+        };
+
+        window.copyReceiptForWhatsApp = function() {
+            const r = state.latestReceipt;
+            if (!r) return;
+
+            let msg = `*RESIT RASMI BAYARAN SEWA RUMAH*\n`;
+            msg += `Rumah Sewa Taman Pura Kencana, Batu Pahat\n`;
+            msg += `----------------------------------\n`;
+            msg += `No. Rujukan Resit: *${r.refNo}*\n`;
+            msg += `Tarikh Resit: ${r.generatedAt}\n`;
+            msg += `----------------------------------\n`;
+            msg += `Nama Penyewa: *${r.tenantName}*\n`;
+            msg += `No. Telefon: ${r.phone}\n`;
+            msg += `Bilik / Katil: *${r.room}*\n`;
+            if (r.ic) msg += `No. IC: ${r.ic}\n`;
+            msg += `----------------------------------\n`;
+            msg += `Bulan Bayaran: *${r.period}*\n`;
+            msg += `Kategori: ${r.categoryLabel} (${formatRM(r.baseAmount)})\n`;
+            if (r.includeDamage) {
+                msg += `Ganti Rugi: *${r.damageDetail} (${formatRM(r.damageAmount)})*\n`;
+            }
+            msg += `Tarikh & Masa Bayar: ${r.payDateTime}\n`;
+            msg += `No. Rujukan Bank/QR: *${r.txRef}*\n`;
+            msg += `Kaedah: ${r.method}\n`;
+            msg += `Jumlah Dibayar: *${formatRM(r.totalAmount)}*\n`;
+            msg += `----------------------------------\n`;
+            msg += `_Dijana melalui Portal Rasmi Taman Pura Kencana_`;
+
+            copyTextToClipboard(msg, 'Disalin untuk WhatsApp!', 'Butiran resit sedia untuk ditampal (paste) ke WhatsApp PIC.');
+        };
+
+        // ==========================================
+        // LOGIK TAB 3: KEMASKINI PROFIL (REAL-TIME)
+        // ==========================================
+
+        window.handleProfileTenantSelect = function() {
+            const val = document.getElementById('profileTenantSelect').value;
+            const btnText = document.getElementById('profSubmitBtnText');
+
+            if (val === 'NEW') {
+                document.getElementById('profNama').value = '';
+                document.getElementById('profTelefon').value = '';
+                document.getElementById('profIc').value = '';
+                document.getElementById('profBilik').value = '';
+                document.getElementById('profPlat').value = '';
+                document.getElementById('profWarisNama').value = '';
+                document.getElementById('profWarisHubungan').value = 'Bapa';
+                document.getElementById('profWarisTelefon').value = '';
+                btnText.textContent = 'Daftar Penghuni Baharu';
+            } else {
+                const t = state.tenants.find(item => item.id === val);
+                if (t) {
+                    document.getElementById('profNama').value = t.nama || '';
+                    document.getElementById('profTelefon').value = t.telefon || '';
+                    document.getElementById('profIc').value = t.ic || '';
+                    document.getElementById('profBilik').value = t.bilik || '';
+                    document.getElementById('profPlat').value = t.plat || '';
+                    document.getElementById('profWarisNama').value = t.namaWaris || '';
+                    document.getElementById('profWarisHubungan').value = t.hubunganWaris || 'Bapa';
+                    document.getElementById('profWarisTelefon').value = t.telWaris || '';
+                    btnText.textContent = 'Simpan & Kemaskini Profil';
+                }
+            }
+        };
+
+        window.saveTenantProfile = async function(e) {
+            e.preventDefault();
+            if (!currentUser) {
+                showToast('Sambungan Awan Belum Sedia', 'Sila tunggu sebentar.', true);
+                return;
+            }
+
+            const val = document.getElementById('profileTenantSelect').value;
+            const btn = document.getElementById('profSubmitBtn');
+            btn.disabled = true;
+
+            const updatedObj = {
+                nama: document.getElementById('profNama').value.trim(),
+                telefon: document.getElementById('profTelefon').value.trim(),
+                ic: document.getElementById('profIc').value.trim(),
+                bilik: document.getElementById('profBilik').value.trim(),
+                plat: document.getElementById('profPlat').value.trim().toUpperCase(),
+                namaWaris: document.getElementById('profWarisNama').value.trim(),
+                hubunganWaris: document.getElementById('profWarisHubungan').value,
+                telWaris: document.getElementById('profWarisTelefon').value.trim(),
+                updatedAt: Date.now()
+            };
+
+            try {
+                if (val === 'NEW') {
+                    updatedObj.orderIndex = state.tenants.length + 1;
+                    const docRef = await addDoc(getPublicCollection('tenants'), updatedObj);
+                    setTimeout(() => {
+                        document.getElementById('profileTenantSelect').value = docRef.id;
+                        window.handleProfileTenantSelect();
+                    }, 300);
+                    showToast('Penghuni Baharu Didaftarkan', `${updatedObj.nama} berjaya disimpan ke pangkalan data awan.`);
+                } else {
+                    await updateDoc(getPublicDoc('tenants', val), updatedObj);
+                    showToast('Profil Dikemaskini', `Maklumat bagi ${updatedObj.nama} telah disegerakkan ke semua peranti.`);
+                }
+            } catch (err) {
+                showToast('Ralat Menyimpan', 'Gagal mengemas kini profil. Sila cuba lagi.', true);
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        // ==========================================
+        // LOGIK TAB 5: PANEL ADMIN (TERKUNCI PIN)
+        // ==========================================
+
+        window.unlockAdminPanel = function(e) {
+            e.preventDefault();
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === (state.settings.adminPin || '1234')) {
+                state.isAdminUnlocked = true;
+                document.getElementById('adminLockScreen').classList.add('hidden');
+                document.getElementById('adminDashboardContent').classList.remove('hidden');
+
+                const navIcon = document.getElementById('nav-admin-icon');
+                if (navIcon) navIcon.setAttribute('data-lucide', 'unlock');
+                if (window.lucide) lucide.createIcons();
+
+                renderAdminTenantsTable();
+                renderAdminPaymentsTable();
+                showToast('Akses Admin Disahkan', 'Selamat datang ke Panel Pengurusan Admin.');
+            } else {
+                showToast('PIN Salah', 'Sila masukkan PIN Admin yang betul.', true);
+                document.getElementById('adminPinInput').select();
+            }
+        };
+
+        window.lockAdminPanel = function() {
+            state.isAdminUnlocked = false;
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('adminDashboardContent').classList.add('hidden');
+            document.getElementById('adminLockScreen').classList.remove('hidden');
+
+            const navIcon = document.getElementById('nav-admin-icon');
+            if (navIcon) navIcon.setAttribute('data-lucide', 'lock');
+            if (window.lucide) lucide.createIcons();
+
+            showToast('Panel Dikunci', 'Sesi Admin telah dikunci semula.');
+        };
+
+        window.changeAdminPin = async function() {
+            if (!state.isAdminUnlocked || !currentUser) return;
+            const newPin = document.getElementById('newAdminPinInput').value.trim();
+            if (newPin.length < 4) {
+                showToast('PIN Terlalu Pendek', 'Sila masukkan sekurang-kurangnya 4 digit.', true);
+                return;
+            }
+            try {
+                await setDoc(getPublicDoc('portal_settings', 'main'), { adminPin: newPin }, { merge: true });
+                document.getElementById('newAdminPinInput').value = '';
+                showToast('PIN Ditukar', 'PIN keselamatan Admin baharu telah disimpan di awan.');
+            } catch (err) {
+                showToast('Ralat', 'Gagal menukar PIN Admin.', true);
+            }
+        };
+
+        window.saveBankSettings = async function(e) {
+            e.preventDefault();
+            if (!state.isAdminUnlocked || !currentUser) return;
+
+            const payload = {
+                accountHolder: document.getElementById('setAccountHolder').value.trim(),
+                duitnowId: document.getElementById('setDuitnowId').value.trim(),
+                maybankAcc: document.getElementById('setMaybankAcc').value.trim(),
+                bankIslamAcc: document.getElementById('setBankIslamAcc').value.trim()
+            };
+
+            try {
+                await setDoc(getPublicDoc('portal_settings', 'main'), payload, { merge: true });
+                showToast('Tetapan Disimpan', 'Nombor akaun bank & ID DuitNow telah dikemas kini secara masa nyata.');
+            } catch (err) {
+                showToast('Ralat', 'Gagal menyimpan tetapan akaun bank.', true);
+            }
+        };
+
+        window.switchAdminSubTab = function(subKey) {
+            const tabs = ['payments', 'tenants', 'banksettings'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`admin-sub-btn-${t}`);
+                const view = document.getElementById(`admin-sub-${t}`);
+                if (t === subKey) {
+                    btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-teal-700 text-white transition-colors';
+                    view.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-colors';
+                    view.classList.add('hidden');
+                }
+            });
+        };
+
+        function parseSheetRows(rawText, isCsv) {
+            const lines = rawText.split(/\r?\n/).filter(l => l.trim() !== '');
+            const parsed = [];
+
+            lines.forEach((line, idx) => {
+                let cols = [];
+                if (isCsv) {
+                    let cur = '', inQ = false;
+                    for (let i = 0; i < line.length; i++) {
+                        const ch = line[i];
+                        if (ch === '"') inQ = !inQ;
+                        else if (ch === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+                        else cur += ch;
+                    }
+                    cols.push(cur.trim());
+                } else {
+                    cols = line.includes('\t') ? line.split('\t').map(s => s.trim()) : line.split(',').map(s => s.trim());
+                }
+
+                if (idx === 0 && cols[0] && cols[0].toLowerCase().includes('nama')) return;
+
+                if (cols[0]) {
+                    parsed.push({
+                        nama: cols[0] || '',
+                        telefon: cols[1] || '',
+                        bilik: cols[2] || 'Bilik Umum',
+                        ic: cols[3] || '',
+                        namaWaris: cols[4] || '',
+                        hubunganWaris: cols[5] || 'Penjaga',
+                        telWaris: cols[6] || '',
+                        plat: (cols[7] || '').toUpperCase()
+                    });
+                }
+            });
+
+            return parsed;
+        }
+
+        async function replaceAllCloudTenants(newList) {
+            if (!currentUser) return;
+            const colRef = getPublicCollection('tenants');
+            const snap = await getDocs(colRef);
+            for (const d of snap.docs) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tenants', d.id));
+            }
+            for (let i = 0; i < newList.length; i++) {
+                await addDoc(colRef, {
+                    ...newList[i],
+                    orderIndex: i + 1,
+                    updatedAt: Date.now()
+                });
+            }
+        }
+
+        window.importFromGoogleSheetUrl = async function() {
+            if (!state.isAdminUnlocked || !currentUser) return;
+            const url = document.getElementById('adminSheetUrlInput').value.trim();
+            if (!url) {
+                showToast('Pautan Kosong', 'Sila masukkan pautan Google Sheets CSV.', true);
+                return;
+            }
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('Ralat rangkaian');
+                const txt = await res.text();
+                const list = parseSheetRows(txt, true);
+                if (list.length === 0) {
+                    showToast('Tiada Rekod', 'Fail CSV tidak mempunyai baris data yang sah.', true);
+                    return;
+                }
+                await replaceAllCloudTenants(list);
+                await setDoc(getPublicDoc('portal_settings', 'main'), { sheetUrl: url }, { merge: true });
+                showToast('Berjaya Disegerakkan', `${list.length} rekod penghuni dimuat turun dan dikemas kini di awan.`);
+            } catch (err) {
+                showToast('Gagal Muat Turun', 'Pastikan sheet telah di-Publish to Web (.csv) atau guna kaedah Copy-Paste.', true);
+            }
+        };
+
+        window.importFromPastedRows = async function() {
+            if (!state.isAdminUnlocked || !currentUser) return;
+            const raw = document.getElementById('adminPasteRowsInput').value.trim();
+            if (!raw) {
+                showToast('Ruangan Kosong', 'Sila tampal baris data daripada Google Sheet terlebih dahulu.', true);
+                return;
+            }
+            const list = parseSheetRows(raw, false);
+            if (list.length === 0) {
+                showToast('Format Tidak Sah', 'Pastikan sekurang-kurangnya lajur Nama diisi.', true);
+                return;
+            }
+            await replaceAllCloudTenants(list);
+            showToast('Data Diimport ke Awan', `${list.length} rekod penghuni berjaya disegerakkan.`);
+        };
+
+        window.resetDefaultTenants = async function() {
+            if (!state.isAdminUnlocked || !currentUser) return;
+            await replaceAllCloudTenants(defaultTenantsList);
+            showToast('Set Semula Selesai', '12 sampel penghuni sedia ada telah dipulihkan ke awan.');
+        };
+
+        window.deleteSingleTenant = async function(tenantId, tenantName) {
+            if (!state.isAdminUnlocked || !currentUser) return;
+            try {
+                await deleteDoc(getPublicDoc('tenants', tenantId));
+                showToast('Penghuni Dipadam', `Rekod ${tenantName} telah dipadam.`);
+            } catch (err) {
+                showToast('Ralat', 'Gagal memadam rekod penghuni.', true);
+            }
+        };
+
+        function renderAdminTenantsTable() {
+            const tbody = document.getElementById('adminTenantsTableBody');
+            const label = document.getElementById('adminTotalTenantsLabel');
+            if (!tbody) return;
+
+            label.textContent = `${state.tenants.length} Penghuni`;
+            tbody.innerHTML = '';
+
+            state.tenants.forEach((t, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
+                    <td class="py-3 px-4 font-bold text-slate-900">${t.nama}</td>
+                    <td class="py-3 px-4 font-medium text-teal-800">${t.bilik}</td>
+                    <td class="py-3 px-4">${t.telefon || '-'}</td>
+                    <td class="py-3 px-4 font-mono">${t.ic || '-'}</td>
+                    <td class="py-3 px-4">${t.namaWaris ? `${t.namaWaris} (${t.hubunganWaris || '-'}) • ${t.telWaris || '-'}` : '-'}</td>
+                    <td class="py-3 px-4 font-mono font-semibold">${t.plat || '-'}</td>
+                    <td class="py-3 px-4 text-center">
+                        <button type="button" onclick="deleteSingleTenant('${t.id}', '${(t.nama || '').replace(/'/g, "\\'")}')"
+                            class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg transition-colors" title="Padam penghuni">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        window.renderAdminPaymentsTable = function() {
+            const tbody = document.getElementById('adminPaymentsTableBody');
+            const countBadge = document.getElementById('adminTxCountBadge');
+            const statTotalTx = document.getElementById('statTotalTx');
+            const statMonthCollected = document.getElementById('statMonthCollected');
+            const statAllCollected = document.getElementById('statAllCollected');
+            const filterEl = document.getElementById('adminMonthFilter');
+
+            if (!tbody) return;
+
+            const selectedMonth = filterEl ? filterEl.value : 'ALL';
+            const filteredPayments = selectedMonth === 'ALL'
+                ? state.payments
+                : state.payments.filter(p => p.period === selectedMonth);
+
+            countBadge.textContent = state.payments.length;
+            if (statTotalTx) statTotalTx.textContent = state.payments.length;
+
+            const allSum = state.payments.reduce((acc, item) => acc + Number(item.totalAmount || 0), 0);
+            const monthSum = filteredPayments.reduce((acc, item) => acc + Number(item.totalAmount || 0), 0);
+
+            if (statAllCollected) statAllCollected.textContent = formatRM(allSum);
+            if (statMonthCollected) statMonthCollected.textContent = formatRM(monthSum);
+
+            if (filteredPayments.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="py-8 px-4 text-center text-slate-400">
+                            Tiada rekod transaksi bayaran ditemui untuk tapisan ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = '';
+            filteredPayments.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition-colors';
+                const detailText = p.includeDamage
+                    ? `${p.categoryLabel} + Ganti Rugi (${p.damageDetail})`
+                    : p.categoryLabel;
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-mono font-bold text-slate-900">${p.refNo}</td>
+                    <td class="py-3 px-4">
+                        <span class="font-bold text-slate-900 block">${p.tenantName}</span>
+                        <span class="text-[11px] text-slate-500">${p.room} • ${p.phone}</span>
+                    </td>
+                    <td class="py-3 px-4 font-semibold text-teal-800">${p.period}</td>
+                    <td class="py-3 px-4 max-w-xs">${detailText}</td>
+                    <td class="py-3 px-4">
+                        <span class="block font-medium text-slate-800">${p.method}</span>
+                        <span class="font-mono text-[11px] text-slate-500">Ref: ${p.txRef}</span>
+                    </td>
+                    <td class="py-3 px-4">${p.payDateTime}</td>
+                    <td class="py-3 px-4 text-right font-extrabold text-emerald-700">${formatRM(p.totalAmount)}</td>
+                    <td class="py-3 px-4 text-center">
+                        <button type="button" onclick="deleteSinglePayment('${p.id}')"
+                            class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg transition-colors" title="Padam transaksi">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.deleteSinglePayment = async function(paymentId) {
+            if (!state.isAdminUnlocked || !currentUser) return;
+            try {
+                await deleteDoc(getPublicDoc('payments', paymentId));
+                showToast('Rekod Dipadam', 'Transaksi bayaran telah dipadam daripada awan.');
+            } catch (err) {
+                showToast('Ralat', 'Gagal memadam rekod transaksi.', true);
+            }
+        };
+
+        window.openConfirmClearModal = function() {
+            if (!state.isAdminUnlocked) return;
+            if (state.payments.length === 0) {
+                showToast('Tiada Rekod', 'Tiada rekod transaksi untuk dipadam.', true);
+                return;
+            }
+            document.getElementById('confirmClearModal').classList.remove('hidden');
+        };
+
+        window.closeConfirmClearModal = function() {
+            document.getElementById('confirmClearModal').classList.add('hidden');
+        };
+
+        window.executeClearAllPayments = async function() {
+            closeConfirmClearModal();
+            if (!state.isAdminUnlocked || !currentUser) return;
+            try {
+                const snap = await getDocs(getPublicCollection('payments'));
+                for (const d of snap.docs) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'payments', d.id));
+                }
+                showToast('Semua Rekod Dipadam', 'Pangkalan data transaksi telah dikosongkan.');
+            } catch (err) {
+                showToast('Ralat', 'Gagal mengosongkan rekod transaksi.', true);
+            }
+        };
+
+        window.exportPaymentsCsv = function() {
+            const filterEl = document.getElementById('adminMonthFilter');
+            const selectedMonth = filterEl ? filterEl.value : 'ALL';
+            const listToExport = selectedMonth === 'ALL'
+                ? state.payments
+                : state.payments.filter(p => p.period === selectedMonth);
+
+            if (listToExport.length === 0) {
+                showToast('Tiada Rekod', 'Tiada transaksi untuk dieksport.', true);
+                return;
+            }
+
+            const headers = ['No Resit', 'Nama Penyewa', 'No Telefon', 'Bilik', 'No IC', 'Bulan Bayaran', 'Kategori', 'Ganti Rugi', 'Jumlah (RM)', 'Tarikh & Masa Bayar', 'No Rujukan Bank', 'Kaedah'];
+            const rows = listToExport.map(p => [
+                p.refNo,
+                `"${p.tenantName}"`,
+                `"${p.phone}"`,
+                `"${p.room}"`,
+                `"${p.ic || ''}"`,
+                `"${p.period}"`,
+                `"${p.categoryLabel}"`,
+                `"${p.includeDamage ? p.damageDetail + ' (' + formatRM(p.damageAmount) + ')' : '-'}"`,
+                Number(p.totalAmount).toFixed(2),
+                `"${p.payDateTime}"`,
+                `"${p.txRef}"`,
+                `"${p.method}"`
+            ].join(','));
+
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `Rekod-Bayaran-TamanPuraKencana-${new Date().toISOString().slice(0, 10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Eksport Berjaya', 'Fail CSV rekod bayaran telah dimuat turun.');
+        };
+
+        // ==========================================
+        // INISIALISASI HALAMAN
+        // ==========================================
+
+        window.onload = function () {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const hh = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+
+            document.getElementById('paymentDate').value = `${yyyy}-${mm}-${dd}`;
+            document.getElementById('paymentTime').value = `${hh}:${min}`;
+
+            window.updateSummary();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            initFirebaseRealtime();
+        };
+    </script>
+</body>
+</html>
